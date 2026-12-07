@@ -27,7 +27,7 @@ spec:
     spec:
       initContainers:
         - name: init-sites
-          image: docker.io/drupalwxt/site-wxt
+          image: docker.io/drupalwxt/site-wxt:6.1.4
           command:
             - /bin/bash
             - -ec

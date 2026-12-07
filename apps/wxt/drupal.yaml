@@ -10,17 +10,6 @@ spec:
       storage: 5Gi
 ---
 apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: drupal-code-pvc
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi
----
-apiVersion: v1
 kind: ConfigMap
 metadata:
   name: nginx-proxy-config
@@ -89,11 +78,17 @@ spec:
                 cp -rp /var/www/html/sites/. /mnt/sites/
               fi
               chown -R 33:33 /mnt/sites
+
+              # 2. Copy the image's webroot (including core/themes) into the shared emptyDir
+              cp -rL /var/www/html/. /mnt/webroot/
+              chmod -R a+rX /mnt/webroot/
           securityContext:
             runAsUser: 0
           volumeMounts:
             - name: drupal-sites
               mountPath: /mnt/sites
+            - name: drupal-webroot # <-- Add this new emptyDir mount
+              mountPath: /mnt/webroot
       containers:
         - name: nginx
           image: nginx:alpine
@@ -102,6 +97,8 @@ spec:
           volumeMounts:
             - name: nginx-config
               mountPath: /etc/nginx/conf.d
+            - name: drupal-webroot
+              mountPath: /var/www/html
             - name: drupal-sites
               mountPath: /var/www/html/sites          
         - name: drupal
@@ -110,14 +107,15 @@ spec:
             - containerPort: 8080
           volumeMounts:
             - name: drupal-sites
-              mountPath: /var/www/html/sites         
+              mountPath: /var/www/html/sites
+            - name: drupal-webroot
+              mountPath: /var/www/html         
       volumes:
         - name: drupal-sites
           persistentVolumeClaim:
-            claimName: drupal-sites-pvc
-        - name: drupal-code
-          persistentVolumeClaim:
-            claimName: drupal-code-pvc
+            claimName: drupal-sites-pvc 
+        - name: drupal-webroot
+          emptyDir: {}  
         - name: nginx-config
           configMap:
             name: nginx-proxy-config

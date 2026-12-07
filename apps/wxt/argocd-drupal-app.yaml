@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: drupal-11
+  name: drupalwxt
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io

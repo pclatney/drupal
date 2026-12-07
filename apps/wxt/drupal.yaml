@@ -12,18 +12,18 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: drupal-11
+  name: drupalwxt
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: drupal-11
+      app: drupalwxt
   template:
     metadata:
       labels:
-        app: drupal-11
+        app: drupalwxt
     spec:
       initContainers:
         - name: init-sites
@@ -57,11 +57,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: drupal-11
+  name: drupalwxt
 spec:
   type: ClusterIP
   selector:
-    app: drupal-11
+    app: drupalwxt
   ports:
     - port: 80
       targetPort: 80

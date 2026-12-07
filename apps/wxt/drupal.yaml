@@ -10,6 +10,17 @@ spec:
       storage: 5Gi
 ---
 apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: drupal-code-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: nginx-proxy-config
@@ -110,7 +121,7 @@ spec:
             claimName: drupal-sites-pvc
         - name: drupal-code
           persistentVolumeClaim:
-            claimName: your-drupal-pvc
+            claimName: drupal-code-pvc
         - name: nginx-config
           configMap:
             name: nginx-proxy-config

@@ -8,9 +8,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com:pclatney/drupal11.git
+    repoURL: https://github.com:pclatney/drupal.git
     targetRevision: main
-    path: apps/drupal-11
+    path: ./
   destination:
     server: https://default.svc
     namespace: drupal

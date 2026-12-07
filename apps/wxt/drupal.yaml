@@ -43,7 +43,7 @@ spec:
               mountPath: /mnt/sites
       containers:
         - name: drupal
-          image: docker.io/drupalwxt/site-wxt
+          image: docker.io/drupalwxt/site-wxt:6.1.4
           ports:
             - containerPort: 80
           volumeMounts:

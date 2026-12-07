@@ -91,6 +91,10 @@ spec:
           volumeMounts:
             - name: nginx-config
               mountPath: /etc/nginx/conf.d
+            - name: drupal-sites
+              mountPath: /var/www/html/sites
+            - name: drupal-code
+              mountPath: /var/www/html
         - name: drupal
           image: docker.io/drupalwxt/site-wxt:6.1.4
           ports:
@@ -98,10 +102,15 @@ spec:
           volumeMounts:
             - name: drupal-sites
               mountPath: /var/www/html/sites
+            - name: drupal-code
+              mountPath: /var/www/html
       volumes:
         - name: drupal-sites
           persistentVolumeClaim:
             claimName: drupal-sites-pvc
+        - name: drupal-code
+          persistentVolumeClaim:
+            claimName: your-drupal-pvc
         - name: nginx-config
           configMap:
             name: nginx-proxy-config

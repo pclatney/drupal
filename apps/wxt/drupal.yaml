@@ -29,7 +29,7 @@ data:
             log_not_found off;
             access_log off;
         }
-        
+
         # Increase upload limit for Drupal media/modules
         client_max_body_size 100M;
 
@@ -41,7 +41,7 @@ data:
             fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
             fastcgi_param PATH_INFO $fastcgi_path_info;
             fastcgi_param QUERY_STRING $query_string;
-            fastcgi_intercept_errors on;
+            fastcgi_intercept_errors off;
             fastcgi_pass 127.0.0.1:9000;
 
             # Your custom timeouts adapted for FastCGI

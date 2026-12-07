@@ -22,17 +22,21 @@ data:
         # Increase upload limit for Drupal media/modules
         client_max_body_size 100M;
 
-        location / {
-            proxy_pass http://127.0.0.1:9000;
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-            
-            # Increase timeouts for heavy Drupal admin tasks (cache rebuilds/imports)
-            proxy_read_timeout 300;
-            proxy_connect_timeout 300;
-            proxy_send_timeout 300;
+        # Pass PHP scripts to PHP-FPM on port 9000
+        location ~ '\.php$|^/update.php' {
+            fastcgi_split_path_info ^(.+?\.php)(|/.*)$;
+            include fastcgi_params;
+            fastcgi_param HTTP_PROXY "";
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            fastcgi_param PATH_INFO $fastcgi_path_info;
+            fastcgi_param QUERY_STRING $query_string;
+            fastcgi_intercept_errors on;
+            fastcgi_pass 127.0.0.1:9000;
+
+            # Your custom timeouts adapted for FastCGI
+            fastcgi_read_timeout 300;
+            fastcgi_connect_timeout 300;
+            fastcgi_send_timeout 300;
         }
     }
 ---

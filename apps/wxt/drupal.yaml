@@ -103,18 +103,14 @@ spec:
             - name: nginx-config
               mountPath: /etc/nginx/conf.d
             - name: drupal-sites
-              mountPath: /var/www/html/sites
-            - name: drupal-code
-              mountPath: /var/www/html
+              mountPath: /var/www/html/sites          
         - name: drupal
           image: docker.io/drupalwxt/site-wxt:6.1.4
           ports:
             - containerPort: 8080
           volumeMounts:
             - name: drupal-sites
-              mountPath: /var/www/html/sites
-            - name: drupal-code
-              mountPath: /var/www/html
+              mountPath: /var/www/html/sites         
       volumes:
         - name: drupal-sites
           persistentVolumeClaim:
